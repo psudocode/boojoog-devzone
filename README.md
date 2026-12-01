@@ -82,8 +82,8 @@ This application is built with modern web technologies:
 
 ### Prerequisites
 
-- Node.js (version 16 or higher)
-- npm or yarn package manager
+- Node.js 18 or higher (required by Electron 30 and Vite 5)
+- npm
 
 ### Installation
 
@@ -97,35 +97,31 @@ cd boojoog-devzone
 # Install dependencies
 npm install
 
-# Start the development server
+# Start the app in development mode (Vite + Electron, with hot reload)
 npm run dev
 ```
 
 ### Available Scripts
 
-- `npm run dev` - Start the development server with hot reload
-- `npm run build` - Build the application for production
-- `npm run lint` - Run ESLint for code quality checks
-- `npm run preview` - Preview the built application
+- `npm run dev` - Start the app in development mode with hot reload
+- `npm run build` - Type-check, build the renderer and Electron code, then package installers with Electron Builder
+- `npm run lint` - Run ESLint (`--max-warnings 0`)
+- `npm run preview` - Preview the built renderer in the browser (no Electron features)
 
 ### Project Structure
 
 ```
 src/
-├── components/     # Reusable UI components
-├── pages/         # Application pages/views
-├── atoms/         # Jotai state atoms
-├── helpers/       # Utility functions
-├── hooks/         # Custom React hooks
-└── ui/           # UI-specific components
+├── components/   # Layout, theme provider and toggle
+├── pages/        # Home, Hosts, Local Sites, Nginx, Settings, About
+├── atoms/        # Jotai state atoms
+├── helpers/      # IPC and external-link handlers
+├── hooks/        # Custom React hooks
+└── ui/           # Feature-specific UI (hosts manager, nginx template modal, ...)
 
 electron/
-├── main.ts       # Electron main process
-├── preload.ts    # Preload script for security
-└── app/          # Application logic
-    ├── hosts/    # Hosts file management
-    ├── nginx/    # Nginx configuration
-    └── settings/ # Application settings
+├── main.ts       # Electron main process and IPC handler registration
+└── preload.ts    # Preload script exposing a safe IPC bridge
 ```
 
 ## Building for Production
@@ -133,10 +129,10 @@ electron/
 The application uses Electron Builder for creating distributable packages:
 
 ```bash
-# Build for current platform
+# Build and package for the current platform
 npm run build
 
-# The built application will be in the release/ directory
+# Installers are written to release/<version>/
 ```
 
 ## System Requirements
@@ -183,9 +179,7 @@ We welcome contributions! Here are some ways you can help:
 
 ## Support
 
-- **GitHub Issues**: For bug reports and feature requests
-- **Discussions**: For questions and community support
-- **Wiki**: For extended documentation and guides (coming soon)
+- **GitHub Issues**: For bug reports, feature requests and questions
 
 ## Roadmap
 
@@ -204,4 +198,4 @@ We welcome contributions! Here are some ways you can help:
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+MIT. See the [LICENSE](./LICENSE) file for details.
