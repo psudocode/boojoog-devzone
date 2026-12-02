@@ -199,3 +199,7 @@ We welcome contributions! Here are some ways you can help:
 ## License
 
 MIT. See the [LICENSE](./LICENSE) file for details.
+
+---
+
+Create with ❤️ Love
